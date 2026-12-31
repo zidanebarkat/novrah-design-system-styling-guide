@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { GlowingEffect } from '@/components/ui/glowing-effect'
 import { cn } from '@/lib/utils'
 
 export function Panel({
@@ -21,6 +22,7 @@ export function Panel({
         className
       )}
     >
+      <GlowingEffect disabled={false} spread={36} proximity={48} inactiveZone={0.05} borderWidth={1} />
       {title || action ? (
         <header className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
