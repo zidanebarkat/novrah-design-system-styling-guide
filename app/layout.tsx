@@ -1,0 +1,61 @@
+import { Analytics } from '@vercel/analytics/next'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import './globals.css'
+
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+  display: 'swap',
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+})
+
+// Arabic is only used after the language switch, so it is fetched on demand instead of preloaded.
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-plex-arabic',
+  display: 'swap',
+  preload: false,
+})
+
+export const metadata: Metadata = {
+  title: 'NOVRAH Business OS — Operations Control Center',
+  description:
+    'NOVRAH Business OS is the operational control center for multi-branch service businesses: customizable overview, services, people, daily operations, exceptions, analytics and business rules.',
+  applicationName: 'NOVRAH Business OS',
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'dark light',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f6f9' },
+    { media: '(prefers-color-scheme: dark)', color: '#06070a' },
+  ],
+  userScalable: true,
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html
+      lang="en"
+      dir="ltr"
+      className={`dark bg-background ${geistSans.variable} ${geistMono.variable} ${plexArabic.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-background font-sans text-foreground antialiased">
+        {children}
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  )
+}
