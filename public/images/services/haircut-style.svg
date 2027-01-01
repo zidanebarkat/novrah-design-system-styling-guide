@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5b21d6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a58bff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="#0a0a0b" />
+  <path d="M280 400 L520 400 L540 600 L260 600 Z" fill="url(#grad1)" />
+  <circle cx="350" cy="440" r="40" fill="#0a0a0b" />
+  <circle cx="450" cy="440" r="40" fill="#0a0a0b" />
+  <text x="400" y="720" font-family="Arial, sans-serif" font-size="24" fill="#fafafa" text-anchor="middle" font-weight="bold">Haircut &amp; Style</text>
+  <text x="400" y="760" font-family="Arial, sans-serif" font-size="16" fill="#a1a1aa" text-anchor="middle">Cuts · 45 min · 2,800 DZD</text>
+</svg>

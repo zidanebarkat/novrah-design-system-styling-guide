@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Roboto } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -42,6 +41,7 @@ export const viewport: Viewport = {
     { media: '(prefers-color-scheme: dark)', color: '#000000' },
   ],
   userScalable: true,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -67,7 +67,6 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

@@ -159,7 +159,7 @@ export function OverviewArea() {
               />
 
               <Button
-                variant={editMode ? 'active' : 'outline'}
+                variant={editMode ? 'default' : 'outline'}
                 onClick={() => setEditMode(!editMode)}
                 aria-pressed={editMode}
               >

@@ -24,7 +24,7 @@ export function FloatingDockNav() {
     <FloatingDock
       items={items}
       desktopClassName="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 lg:left-[calc(50%+36px)]"
-      mobileClassName="fixed end-4 bottom-4 z-40"
+      mobileClassName="hidden"
     />
   )
 }

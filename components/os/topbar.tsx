@@ -102,18 +102,33 @@ export function Topbar() {
   const canCatalogue = can(role, 'catalogue.manage')
 
   return (
-    <header className="topbar-glass sticky top-0 z-30 flex h-16 items-center gap-2 px-3 md:gap-3 md:px-6 lg:px-9">
+    <header className="topbar-glass sticky top-0 z-30 flex h-[calc(4rem+env(safe-area-inset-top))] items-center gap-2 px-4 pt-[env(safe-area-inset-top)] md:gap-3 md:px-6 lg:px-9">
       {/* Left: navigation context */}
       <div className="flex min-w-0 items-center gap-2 md:gap-3">
         <Button
           variant="ghost"
           size="icon"
-          className={cn(ICON_BUTTON, 'lg:hidden')}
+          className={cn(ICON_BUTTON, 'hidden md:inline-flex lg:hidden')}
           aria-label={t('common.openMenu')}
           onClick={() => setMobileNavOpen(true)}
         >
           <List size={20} aria-hidden="true" />
         </Button>
+
+        {area && AreaIcon ? (
+          <div className="flex min-w-0 items-center gap-2.5 md:hidden">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-royal-violet text-white-pure">
+              <AreaIcon size={18} weight="fill" aria-hidden="true" />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate font-display text-title-md text-on-surface">{t(area.labelKey)}</span>
+              <span className="flex items-center gap-1 truncate text-[11.5px] leading-4 text-on-surface-tertiary">
+                <MapPin size={11} aria-hidden="true" className="shrink-0" />
+                {branchItems.find((item) => item.value === branch)?.label}
+              </span>
+            </span>
+          </div>
+        ) : null}
 
         {area && AreaIcon ? (
           <nav aria-label="Breadcrumb" className="hidden min-w-0 md:block">
@@ -143,7 +158,7 @@ export function Topbar() {
         >
           <SelectTrigger
             aria-label="Branch"
-            className="h-9 w-[132px] gap-1.5 rounded-full border-outline-subtle bg-surface-secondary px-3 text-label-sm hover:border-outline-strong sm:w-[164px]"
+            className="hidden h-9 w-[164px] gap-1.5 rounded-full border-outline-subtle bg-surface-secondary px-3 text-label-sm hover:border-outline-strong md:flex"
           >
             <MapPin size={15} aria-hidden="true" className="shrink-0 text-royal-violet dark:text-violet-glow" />
             <SelectValue />
@@ -218,7 +233,14 @@ export function Topbar() {
 
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={<Button variant="ghost" size="icon" className={ICON_BUTTON} aria-label={t('common.density')} />}
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className={cn(ICON_BUTTON, 'hidden md:inline-flex')}
+                aria-label={t('common.density')}
+              />
+            }
           >
             <SlidersHorizontal size={18} aria-hidden="true" />
           </DropdownMenuTrigger>
@@ -331,13 +353,13 @@ export function Topbar() {
           <DropdownMenuTrigger
             render={
               <Button
-                className="ms-1 size-9 gap-1.5 p-0 md:w-auto md:px-4"
+                className="ms-1 hidden h-9 gap-1.5 px-4 md:inline-flex"
                 aria-label="Add"
               />
             }
           >
             <Plus size={16} weight="bold" aria-hidden="true" />
-            <span className="hidden md:inline">Add</span>
+            <span>Add</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-60">
             <DropdownMenuGroup>

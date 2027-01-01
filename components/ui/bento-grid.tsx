@@ -25,12 +25,14 @@ export const BentoGridItem = ({
   description,
   header,
   icon,
+  children,
 }: {
   className?: string;
   title?: string | React.ReactNode;
   description?: string | React.ReactNode;
   header?: React.ReactNode;
   icon?: React.ReactNode;
+  children?: React.ReactNode;
 }) => {
   return (
     <div
@@ -48,6 +50,7 @@ export const BentoGridItem = ({
         <div className="font-sans text-xs font-normal text-neutral-600 dark:text-neutral-300">
           {description}
         </div>
+        {children && <div className="mt-auto pt-2">{children}</div>}
       </div>
     </div>
   );

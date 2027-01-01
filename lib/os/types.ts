@@ -59,6 +59,8 @@ export interface Service {
   price: number
   branches: BranchId[]
   active: boolean
+  imageUrl?: string
+  description?: string
 }
 
 export interface Staff {

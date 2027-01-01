@@ -9,6 +9,7 @@ import { DesktopSidebar, MobileSidebar, Sidebar } from '@/components/ui/sidebar'
 import { BUSINESS_WORLDS } from '@/lib/os/data'
 import { readPrefs, selectPrefs, useOs, writePrefs } from '@/lib/os/store'
 import { FloatingDockNav } from './floating-dock-nav'
+import { MobileTabBar } from './mobile-tab-bar'
 import { SidebarContent } from './sidebar'
 import { Topbar } from './topbar'
 
@@ -114,7 +115,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <main
           id="novrah-main"
-          className="flex-1 px-4 pt-6 pb-28 md:px-6 md:pt-7 lg:px-9 lg:pt-8"
+          className="flex-1 px-4 pt-5 pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-6 md:pt-7 md:pb-28 lg:px-9 lg:pt-8"
         >
           <motion.div
             key={pathname}
@@ -129,6 +130,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <FloatingDockNav />
+      <MobileTabBar />
       {commandOpen ? <CommandPalette /> : null}
       {drawer ? <UniversalDrawer /> : null}
       <Toaster theme={theme} position="top-right" offset={{ top: 76, right: 20 }} mobileOffset={{ top: 72 }} />

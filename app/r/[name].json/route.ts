@@ -1,22 +1,19 @@
+import { NextRequest, NextResponse } from "next/server"
 import { loadRegistryItem, RegistryItemNotFoundError } from "shadcn/registry"
 
 export async function GET(
-  _request: Request,
-  context: {
-    params: Promise<{
-      name: string
-    }>
-  }
+  _request: NextRequest,
+  context: { params: Promise<{ name?: string }> }
 ) {
   const { name } = await context.params
 
   try {
-    const item = await loadRegistryItem(name)
+    const item = await loadRegistryItem(name ?? "")
 
-    return Response.json(item)
+    return NextResponse.json(item)
   } catch (error) {
     if (error instanceof RegistryItemNotFoundError) {
-      return Response.json(
+      return NextResponse.json(
         { error: `Registry item "${name}" was not found.` },
         { status: 404 }
       )
@@ -24,7 +21,7 @@ export async function GET(
 
     console.error(error)
 
-    return Response.json(
+    return NextResponse.json(
       { error: "Failed to load registry item." },
       { status: 500 }
     )
