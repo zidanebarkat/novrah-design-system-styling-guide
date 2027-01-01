@@ -36,6 +36,7 @@
   --color-on-active: #ffffff;
   --color-royal-violet: var(--royal-violet);
   --color-royal-violet-soft: var(--royal-violet-soft);
+  --color-violet-glow: var(--violet-glow);
   --color-novrah-blue: var(--novrah-blue);
   --color-novrah-blue-soft: var(--novrah-blue-soft);
   --color-gold: var(--gold);
@@ -162,30 +163,33 @@
   --radius: 0.75rem;
   color-scheme: light;
 
-  --surface: #f5f6f9;
+  /* Deep white */
+  --surface: #fafafa;
   --surface-secondary: #ffffff;
-  --surface-tertiary: #eef0f5;
+  --surface-tertiary: #f3f3f5;
   --surface-overlay: #ffffff;
-  --surface-hover: #e7eaf1;
-  --on-surface: #0a0c11;
-  --on-surface-secondary: #525a6a;
-  --on-surface-tertiary: #7d8595;
-  --outline: #d7dbe4;
-  --outline-subtle: #e6e9f0;
-  --outline-strong: #bfc5d1;
-  --inverted: #0a0c11;
+  --surface-hover: #ececef;
+  --on-surface: #09090b;
+  --on-surface-secondary: #52525b;
+  --on-surface-tertiary: #71717a;
+  --outline: #dedee3;
+  --outline-subtle: #ebebee;
+  --outline-strong: #c4c4cc;
+  --inverted: #09090b;
   --on-inverted: #ffffff;
 
   /* Solid action button: black in light theme, white in dark theme. */
-  --action: #0a0c11;
-  --action-hover: #1e2430;
+  --action: #09090b;
+  --action-hover: #222226;
   --on-action: #ffffff;
 
-  --royal-violet: #5c2db8;
-  --royal-violet-soft: #f0eaff;
-  --novrah-blue: #1f6feb;
-  --novrah-blue-soft: #e9f1ff;
-  --gold: #9c7428;
+  /* Royal violet carries every accent role, so the system stays black / white / violet. */
+  --royal-violet: #5b21d6;
+  --royal-violet-soft: #f1ebff;
+  --violet-glow: #9f7aea;
+  --novrah-blue: #5b21d6;
+  --novrah-blue-soft: #f1ebff;
+  --gold: #6d36e8;
 
   --success: #157336;
   --success-soft: #e7f6ec;
@@ -197,8 +201,8 @@
   --error-soft: #ffedea;
   --on-error-soft: #6c140c;
 
-  --chart-1: #5c2db8;
-  --chart-2: #1f6feb;
+  --chart-1: #5b21d6;
+  --chart-2: #a58bff;
   --chart-3: #15803d;
   --chart-4: #b45309;
   --chart-5: #0f8f86;
@@ -245,30 +249,32 @@
 .dark {
   color-scheme: dark;
 
-  --surface: #06070a;
-  --surface-secondary: #0c0e14;
-  --surface-tertiary: #14171f;
-  --surface-overlay: #10131a;
-  --surface-hover: #1a1e29;
-  --on-surface: #f4f5f8;
-  --on-surface-secondary: #9ba2b1;
-  --on-surface-tertiary: #677081;
-  --outline: #242936;
-  --outline-subtle: #171b24;
-  --outline-strong: #3a4155;
-  --inverted: #f4f5f8;
-  --on-inverted: #06070a;
+  /* Deep black */
+  --surface: #000000;
+  --surface-secondary: #0a0a0b;
+  --surface-tertiary: #141416;
+  --surface-overlay: #0e0e10;
+  --surface-hover: #1c1c20;
+  --on-surface: #fafafa;
+  --on-surface-secondary: #a1a1aa;
+  --on-surface-tertiary: #71717a;
+  --outline: #27272c;
+  --outline-subtle: #18181b;
+  --outline-strong: #3f3f46;
+  --inverted: #fafafa;
+  --on-inverted: #000000;
 
   /* Solid action button: black in light theme, white in dark theme. */
-  --action: #f4f5f8;
+  --action: #fafafa;
   --action-hover: #ffffff;
-  --on-action: #06070a;
+  --on-action: #000000;
 
-  --royal-violet: #6c42d9;
-  --royal-violet-soft: #1c1438;
-  --novrah-blue: #5c97ff;
-  --novrah-blue-soft: #0d1b33;
-  --gold: #d9b97c;
+  --royal-violet: #6d3df5;
+  --royal-violet-soft: #170e33;
+  --violet-glow: #b39bff;
+  --novrah-blue: #a58bff;
+  --novrah-blue-soft: #170e33;
+  --gold: #b39bff;
 
   --success: #4ade80;
   --success-soft: #0c2a1a;
@@ -280,8 +286,8 @@
   --error-soft: #31110f;
   --on-error-soft: #ffa39c;
 
-  --chart-1: #8b6cff;
-  --chart-2: #5c97ff;
+  --chart-1: #8b63ff;
+  --chart-2: #c4b2ff;
   --chart-3: #4ade80;
   --chart-4: #f5b942;
   --chart-5: #5ecfc7;
@@ -336,6 +342,25 @@ html[lang='ar'] body *:not(svg):not(svg *) {
   .glass-clear {
     background: color-mix(in srgb, var(--surface) 72%, transparent);
     backdrop-filter: blur(20px) saturate(140%);
+  }
+  /* Sticky top bar: translucent deep surface with a violet hairline that fades at both ends. */
+  .topbar-glass {
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+  }
+  .topbar-glass::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--outline-subtle),
+      color-mix(in srgb, var(--royal-violet) 55%, transparent) 50%,
+      var(--outline-subtle)
+    );
+    pointer-events: none;
   }
   .glass-frosted {
     background: color-mix(in srgb, var(--surface-secondary) 82%, transparent);

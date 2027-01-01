@@ -1,9 +1,12 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import {
   Bell,
   CalendarCheck,
   CaretDown,
+  CaretRight,
+  Command,
   Globe,
   Lightning,
   List,
@@ -11,7 +14,7 @@ import {
   MapPin,
   Moon,
   Plus,
-  Rows,
+  SlidersHorizontal,
   Stack,
   Sun,
 } from '@phosphor-icons/react'
@@ -22,9 +25,9 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Kbd } from '@/components/ui/kbd'
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
 import {
   Select,
@@ -35,6 +38,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { LANGUAGES } from '@/lib/os/i18n'
+import { areaByPath } from '@/lib/os/nav'
 import { can } from '@/lib/os/rbac'
 import { useOs, useT } from '@/lib/os/store'
 import type { BranchFilter, Density, Lang, Theme } from '@/lib/os/types'
@@ -56,16 +60,20 @@ const THEMES: { value: Theme; key: string }[] = [
   { value: 'light', key: 'common.deepWhite' },
 ]
 
+const ICON_BUTTON =
+  'size-9 rounded-full text-on-surface-secondary hover:bg-surface-tertiary hover:text-on-surface'
+
 function CheckDot() {
   return (
     <span aria-hidden="true" className="ms-auto flex items-center">
-      <span className="size-1.5 rounded-full bg-novrah-blue" />
+      <span className="size-1.5 rounded-full bg-royal-violet" />
     </span>
   )
 }
 
 export function Topbar() {
   const t = useT()
+  const pathname = usePathname()
   const branch = useOs((state) => state.branch)
   const setBranch = useOs((state) => state.setBranch)
   const lang = useOs((state) => state.lang)
@@ -81,6 +89,8 @@ export function Topbar() {
   const setCommandOpen = useOs((state) => state.setCommandOpen)
   const setMobileNavOpen = useOs((state) => state.setMobileNavOpen)
 
+  const area = areaByPath(pathname)
+  const AreaIcon = area?.icon
   const unread = notifications.filter((item) => item.unread).length
   const branchItems = [
     { value: 'all', label: t('common.allBranches') },
@@ -92,60 +102,95 @@ export function Topbar() {
   const canCatalogue = can(role, 'catalogue.manage')
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-outline-subtle bg-surface px-3 md:gap-3 md:px-6">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="lg:hidden"
-        aria-label={t('common.openMenu')}
-        onClick={() => setMobileNavOpen(true)}
-      >
-        <List size={20} aria-hidden="true" />
-      </Button>
-
-      <Select
-        items={branchItems}
-        value={branch}
-        onValueChange={(value) => {
-          if (value) setBranch(value as BranchFilter)
-        }}
-      >
-        <SelectTrigger
-          aria-label="Branch"
-          className="h-10 w-[136px] gap-1.5 rounded-button border-outline-subtle bg-surface-secondary px-3 sm:w-[184px] sm:gap-2 sm:px-3.5"
+    <header className="topbar-glass sticky top-0 z-30 flex h-16 items-center gap-2 px-3 md:gap-3 md:px-6 lg:px-9">
+      {/* Left: navigation context */}
+      <div className="flex min-w-0 items-center gap-2 md:gap-3">
+        <Button
+          variant="ghost"
+          size="icon"
+          className={cn(ICON_BUTTON, 'lg:hidden')}
+          aria-label={t('common.openMenu')}
+          onClick={() => setMobileNavOpen(true)}
         >
-          <MapPin size={16} aria-hidden="true" className="hidden shrink-0 text-on-surface-tertiary sm:block" />
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectItem value="all">{t('common.allBranches')}</SelectItem>
-            <SelectItem value="setif">Sétif</SelectItem>
-            <SelectItem value="algiers">Algiers</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+          <List size={20} aria-hidden="true" />
+        </Button>
 
-      <button
-        type="button"
-        onClick={() => setCommandOpen(true)}
-        className="premium-ring ms-auto flex h-10 min-w-0 items-center gap-2.5 rounded-button border border-outline-subtle bg-surface-secondary px-3.5 text-body-sm text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary focus-visible:outline-none md:ms-0 md:w-[264px] lg:w-[340px]"
-      >
-        <MagnifyingGlass size={16} aria-hidden="true" className="shrink-0 text-on-surface-tertiary" />
-        <span className="hidden truncate md:inline">{t('common.searchCmd')}</span>
-        <Kbd className="ms-auto hidden md:inline-flex">⌘K</Kbd>
-      </button>
+        {area && AreaIcon ? (
+          <nav aria-label="Breadcrumb" className="hidden min-w-0 md:block">
+            <ol className="flex min-w-0 items-center gap-1.5 text-label-lg">
+              <li className="hidden text-on-surface-tertiary xl:block">NOVRAH</li>
+              <li aria-hidden="true" className="hidden text-on-surface-tertiary xl:block">
+                <CaretRight size={12} className="rtl:rotate-180" />
+              </li>
+              <li className="flex min-w-0 items-center gap-2 text-on-surface" aria-current="page">
+                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-royal-violet-soft text-royal-violet dark:text-violet-glow">
+                  <AreaIcon size={14} weight="bold" aria-hidden="true" />
+                </span>
+                <span className="truncate">{t(area.labelKey)}</span>
+              </li>
+            </ol>
+          </nav>
+        ) : null}
 
-      <div className="ms-auto flex items-center gap-0.5 md:ms-0">
+        <span aria-hidden="true" className="hidden h-5 w-px bg-outline md:block" />
+
+        <Select
+          items={branchItems}
+          value={branch}
+          onValueChange={(value) => {
+            if (value) setBranch(value as BranchFilter)
+          }}
+        >
+          <SelectTrigger
+            aria-label="Branch"
+            className="h-9 w-[132px] gap-1.5 rounded-full border-outline-subtle bg-surface-secondary px-3 text-label-sm hover:border-outline-strong sm:w-[164px]"
+          >
+            <MapPin size={15} aria-hidden="true" className="shrink-0 text-royal-violet dark:text-violet-glow" />
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="all">{t('common.allBranches')}</SelectItem>
+              <SelectItem value="setif">Sétif</SelectItem>
+              <SelectItem value="algiers">Algiers</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Center: command search */}
+      <div className="flex min-w-0 flex-1 justify-end md:justify-center">
+        <button
+          type="button"
+          onClick={() => setCommandOpen(true)}
+          aria-label={t('common.searchCmd')}
+          className="premium-ring group flex size-9 shrink-0 items-center justify-center gap-2.5 rounded-full border border-outline-subtle bg-surface-secondary text-body-sm text-on-surface-tertiary transition-colors hover:border-outline-strong hover:text-on-surface-secondary focus-visible:outline-none md:h-9 md:w-full md:max-w-sm md:justify-start md:px-3.5"
+        >
+          <MagnifyingGlass size={16} aria-hidden="true" className="shrink-0 transition-colors group-hover:text-royal-violet dark:group-hover:text-violet-glow" />
+          <span className="hidden truncate md:inline">{t('common.searchCmd')}</span>
+          <kbd className="ms-auto hidden h-5 items-center gap-0.5 rounded-md border border-outline-subtle bg-surface-tertiary px-1.5 font-mono text-[10.5px] text-on-surface-secondary md:inline-flex">
+            <Command size={11} aria-hidden="true" />
+            <span>K</span>
+          </kbd>
+        </button>
+      </div>
+
+      {/* Right: preferences and actions */}
+      <div className="flex shrink-0 items-center gap-1">
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="ghost" size="sm" className="h-9 gap-1.5 rounded-button px-2.5" aria-label={t('common.language')} />
+              <Button
+                variant="ghost"
+                size="sm"
+                className="hidden h-9 gap-1.5 rounded-full px-2.5 text-on-surface-secondary hover:bg-surface-tertiary hover:text-on-surface sm:inline-flex"
+                aria-label={t('common.language')}
+              />
             }
           >
-            <Globe size={18} aria-hidden="true" />
+            <Globe size={17} aria-hidden="true" />
             <span className="font-mono text-[11px] tracking-wider">{lang.toUpperCase()}</span>
-            <CaretDown size={12} aria-hidden="true" className="hidden opacity-60 sm:block" />
+            <CaretDown size={11} aria-hidden="true" className="opacity-60" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuGroup>
@@ -161,20 +206,23 @@ export function Topbar() {
           </DropdownMenuContent>
         </DropdownMenu>
 
+        <Button
+          variant="ghost"
+          size="icon"
+          className={cn(ICON_BUTTON, 'hidden sm:inline-flex')}
+          aria-label={theme === 'dark' ? t('common.deepWhite') : t('common.deepBlack')}
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        >
+          {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+        </Button>
+
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hidden md:inline-flex"
-                aria-label={`${t('common.density')}: ${density === 'compact' ? t('common.compact') : t('common.comfortable')}`}
-              />
-            }
+            render={<Button variant="ghost" size="icon" className={ICON_BUTTON} aria-label={t('common.density')} />}
           >
-            <Rows size={18} aria-hidden="true" />
+            <SlidersHorizontal size={18} aria-hidden="true" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuGroup>
               <DropdownMenuLabel>{t('common.density')}</DropdownMenuLabel>
               {DENSITIES.map((item) => (
@@ -184,6 +232,7 @@ export function Topbar() {
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
+            <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuLabel>{t('common.theme')}</DropdownMenuLabel>
               {THEMES.map((item) => (
@@ -193,31 +242,38 @@ export function Topbar() {
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
+            <DropdownMenuSeparator className="sm:hidden" />
+            <DropdownMenuGroup className="sm:hidden">
+              <DropdownMenuLabel>{t('common.language')}</DropdownMenuLabel>
+              {LANGUAGES.map((item) => (
+                <DropdownMenuItem key={item.value} onClick={() => setLang(item.value)}>
+                  {LANGUAGE_NAMES[item.value]}
+                  {lang === item.value ? <CheckDot /> : null}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          className="hidden sm:inline-flex"
-          aria-label={theme === 'dark' ? t('common.deepWhite') : t('common.deepBlack')}
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-        >
-          {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-        </Button>
 
         <Popover>
           <PopoverTrigger
             render={
-              <Button variant="ghost" size="icon" className="relative" aria-label={t('common.notifications')} />
+              <Button
+                variant="ghost"
+                size="icon"
+                className={cn(ICON_BUTTON, 'relative overflow-visible')}
+                aria-label={unread > 0 ? `${t('common.notifications')} (${unread})` : t('common.notifications')}
+              />
             }
           >
             <Bell size={18} aria-hidden="true" />
             {unread > 0 ? (
               <span
                 aria-hidden="true"
-                className="absolute end-2.5 top-2.5 size-2 rounded-full bg-gold ring-2 ring-surface"
-              />
+                className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-royal-violet px-1 font-mono text-[9.5px] leading-none font-semibold text-white-pure tabular-nums ring-2 ring-surface"
+              >
+                {unread}
+              </span>
             ) : null}
           </PopoverTrigger>
           <PopoverContent align="end" className="w-[340px] max-w-[calc(100vw-1.5rem)] gap-0 overflow-hidden p-0">
@@ -234,7 +290,7 @@ export function Topbar() {
                 type="button"
                 onClick={markNotificationsRead}
                 disabled={unread === 0}
-                className="rounded-full px-2 py-1 text-label-sm text-novrah-blue transition-colors hover:bg-novrah-blue/10 disabled:pointer-events-none disabled:opacity-40"
+                className="rounded-full px-2 py-1 text-label-sm text-royal-violet transition-colors hover:bg-royal-violet-soft disabled:pointer-events-none disabled:opacity-40 dark:text-violet-glow"
               >
                 {t('common.markAllRead')}
               </button>
@@ -274,7 +330,10 @@ export function Topbar() {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button className="ms-1.5 h-10 gap-1.5 px-4" aria-label="Add" />
+              <Button
+                className="ms-1 size-9 gap-1.5 p-0 md:w-auto md:px-4"
+                aria-label="Add"
+              />
             }
           >
             <Plus size={16} weight="bold" aria-hidden="true" />

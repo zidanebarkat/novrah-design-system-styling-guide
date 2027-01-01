@@ -651,7 +651,7 @@ export function ConfigurationArea() {
       </div>
 
       {dirty ? (
-        <div className="sticky bottom-4 z-20 flex flex-wrap items-center justify-between gap-3 rounded-surface border border-outline-subtle bg-surface-overlay px-4 py-3">
+        <div className="sticky bottom-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-surface border border-outline-subtle bg-surface-overlay/90 px-4 py-3 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.5)] backdrop-blur-xl md:bottom-24">
           <div className="flex items-center gap-2">
             <span aria-hidden="true" className="size-2 rounded-full bg-warning" />
             <p className="font-label text-label-lg text-on-surface">

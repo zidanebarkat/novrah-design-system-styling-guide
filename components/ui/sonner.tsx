@@ -30,10 +30,16 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
+          "--normal-bg": "var(--surface-overlay)",
+          "--normal-text": "var(--on-surface)",
+          "--normal-border": "var(--outline)",
+          "--success-bg": "var(--surface-overlay)",
+          "--success-text": "var(--on-surface)",
+          "--success-border": "var(--outline)",
+          "--error-bg": "var(--error-soft)",
+          "--error-text": "var(--on-error-soft)",
+          "--error-border": "var(--outline)",
+          "--border-radius": "16px",
         } as React.CSSProperties
       }
       toastOptions={{

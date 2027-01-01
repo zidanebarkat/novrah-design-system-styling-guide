@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
 const geistSans = Geist({
@@ -34,8 +35,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'dark light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f6f9' },
-    { media: '(prefers-color-scheme: dark)', color: '#06070a' },
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
   ],
   userScalable: true,
 }
@@ -49,11 +50,20 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`dark bg-background ${geistSans.variable} ${geistMono.variable} ${plexArabic.variable}`}
+      className={`bg-background ${geistSans.variable} ${geistMono.variable} ${plexArabic.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-background font-sans text-foreground antialiased">
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          themes={['light', 'dark']}
+          enableSystem={false}
+          storageKey="novrah-theme"
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

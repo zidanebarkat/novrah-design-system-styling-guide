@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion, useReducedMotion } from 'motion/react'
+import { useTheme } from 'next-themes'
 import { DesktopSidebar, MobileSidebar, Sidebar } from '@/components/ui/sidebar'
 import { BUSINESS_WORLDS } from '@/lib/os/data'
 import { readPrefs, selectPrefs, useOs, writePrefs } from '@/lib/os/store'
@@ -56,13 +57,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
     root.classList.toggle('density-compact', density === 'compact')
     root.lang = lang
     root.dir = lang === 'ar' ? 'rtl' : 'ltr'
     const world = BUSINESS_WORLDS.find((item) => item.id === worldId)?.hex ?? '#C18A55'
     root.style.setProperty('--world', world)
-  }, [theme, density, lang, worldId])
+  }, [density, lang, worldId])
+
+  // next-themes owns the <html> class (no flash on load); the OS store mirrors the user's choice.
+  const { setTheme: setNextTheme } = useTheme()
+
+  useEffect(() => {
+    if (prefsReady) setNextTheme(theme)
+  }, [prefsReady, theme, setNextTheme])
 
   useEffect(() => {
     if (!prefsReady) return
@@ -107,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <main
           id="novrah-main"
-          className="flex-1 px-4 pt-6 pb-28 md:px-6 md:pt-7 md:pb-12 lg:px-9 lg:pt-8"
+          className="flex-1 px-4 pt-6 pb-28 md:px-6 md:pt-7 lg:px-9 lg:pt-8"
         >
           <motion.div
             key={pathname}
@@ -124,7 +131,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <FloatingDockNav />
       {commandOpen ? <CommandPalette /> : null}
       {drawer ? <UniversalDrawer /> : null}
-      <Toaster theme={theme} position="bottom-right" />
+      <Toaster theme={theme} position="top-right" offset={{ top: 76, right: 20 }} mobileOffset={{ top: 72 }} />
     </div>
   )
 }

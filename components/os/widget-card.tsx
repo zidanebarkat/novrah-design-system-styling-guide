@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, DotsSixVertical, EyeSlash, Lock } from '@phosphor-icons/react'
+import { GlowingEffect } from '@/components/ui/glowing-effect'
 import { useT } from '@/lib/os/store'
 import type { WidgetSize } from '@/lib/os/types'
 import { cn } from '@/lib/utils'
@@ -45,6 +46,7 @@ export function WidgetCard({
         className
       )}
     >
+      <GlowingEffect disabled={editing} spread={36} proximity={48} inactiveZone={0.05} borderWidth={1} />
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           {editing && !locked ? (
