@@ -261,7 +261,7 @@ export function Topbar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className={cn(ICON_BUTTON, 'relative')}
+                className={cn(ICON_BUTTON, 'relative overflow-visible')}
                 aria-label={unread > 0 ? `${t('common.notifications')} (${unread})` : t('common.notifications')}
               />
             }
@@ -270,8 +270,10 @@ export function Topbar() {
             {unread > 0 ? (
               <span
                 aria-hidden="true"
-                className="absolute end-2 top-2 size-2 rounded-full bg-royal-violet ring-2 ring-surface"
-              />
+                className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-royal-violet px-1 font-mono text-[9.5px] leading-none font-semibold text-white-pure tabular-nums ring-2 ring-surface"
+              >
+                {unread}
+              </span>
             ) : null}
           </PopoverTrigger>
           <PopoverContent align="end" className="w-[340px] max-w-[calc(100vw-1.5rem)] gap-0 overflow-hidden p-0">
@@ -329,8 +331,7 @@ export function Topbar() {
           <DropdownMenuTrigger
             render={
               <Button
-                variant="royal"
-                className="ms-1 size-9 gap-1.5 p-0 shadow-[0_8px_24px_-10px_var(--royal-violet)] md:w-auto md:px-4"
+                className="ms-1 size-9 gap-1.5 p-0 md:w-auto md:px-4"
                 aria-label="Add"
               />
             }
