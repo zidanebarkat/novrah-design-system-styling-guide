@@ -173,7 +173,7 @@ function IconContainer({
             "relative flex aspect-square items-center justify-center rounded-full transition-colors",
             active
               ? "bg-royal-violet text-white-pure shadow-[0_10px_24px_-10px_var(--royal-violet)]"
-              : "bg-surface-tertiary text-on-surface-secondary hover:bg-surface-hover hover:text-on-surface",
+              : "bg-surface-tertiary text-on-surface-secondary hover:bg-action hover:text-on-action",
           )}
         >
           <AnimatePresence>
@@ -182,7 +182,7 @@ function IconContainer({
                 initial={{ opacity: 0, y: 10, x: "-50%" }}
                 animate={{ opacity: 1, y: 0, x: "-50%" }}
                 exit={{ opacity: 0, y: 2, x: "-50%" }}
-                className="pointer-events-none absolute -top-9 left-1/2 w-fit rounded-md border border-outline bg-surface-overlay px-2 py-0.5 text-label-sm whitespace-pre text-on-surface shadow-[0_10px_24px_-12px_rgba(0,0,0,0.5)]"
+                className="pointer-events-none absolute -top-9 left-1/2 w-fit rounded-md border border-action bg-action px-2 py-0.5 text-label-sm whitespace-pre text-on-action shadow-[0_10px_24px_-12px_rgba(0,0,0,0.5)]"
               >
                 {title}
               </motion.span>

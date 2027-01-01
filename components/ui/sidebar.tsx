@@ -257,7 +257,7 @@ export function SidebarLink({
         'group/nav relative flex h-11 items-center gap-3 overflow-hidden rounded-[14px] px-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         active
           ? 'text-white-pure'
-          : 'text-on-surface-secondary hover:bg-surface-tertiary/70 hover:text-on-surface',
+          : 'text-on-surface-secondary hover:bg-action hover:text-on-action',
         className
       )}
     >

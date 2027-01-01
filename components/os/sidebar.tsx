@@ -86,7 +86,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Collapse sidebar"
-            className="premium-ring grid size-8 shrink-0 place-items-center rounded-control text-on-surface-tertiary transition-colors hover:bg-surface-tertiary hover:text-on-surface focus-visible:outline-none"
+            className="premium-ring grid size-8 shrink-0 place-items-center rounded-control text-on-surface-tertiary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
           >
             <CaretDoubleLeft size={15} aria-hidden="true" className="rtl:rotate-180" />
           </button>
@@ -123,7 +123,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                         'shrink-0 transition-colors',
                         active
                           ? 'text-white-pure'
-                          : 'text-on-surface-tertiary group-hover/nav:text-on-surface'
+                          : 'text-on-surface-tertiary group-hover/nav:text-on-action'
                       )}
                     />
                   ),
@@ -236,7 +236,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                   <Link
                     href="/register"
                     onClick={onNavigate}
-                    className="premium-ring flex items-center justify-center gap-2 rounded-control border border-outline-subtle bg-surface px-3 py-2.5 text-label-sm text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-surface focus-visible:outline-none"
+                    className="premium-ring flex items-center justify-center gap-2 rounded-control border border-outline-subtle bg-surface px-3 py-2.5 text-label-sm text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-action hover:text-on-action focus-visible:outline-none"
                   >
                     <Plus size={14} aria-hidden="true" />
                     Create another workspace
@@ -274,7 +274,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-label="Create another workspace"
                 title="Create another workspace"
-                className="premium-ring grid size-10 place-items-center rounded-[14px] border border-outline-subtle bg-surface text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-surface focus-visible:outline-none"
+                className="premium-ring grid size-10 place-items-center rounded-[14px] border border-outline-subtle bg-surface text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-action hover:text-on-action focus-visible:outline-none"
               >
                 <Plus size={17} aria-hidden="true" />
               </Link>
@@ -285,3 +285,6 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     </div>
   )
 }
+
+
+
