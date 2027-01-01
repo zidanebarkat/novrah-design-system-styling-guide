@@ -335,7 +335,7 @@ export function ServicesArea() {
         actions={
           <>
             <Button
-              variant="outline"
+              variant="action"
               disabled={!canManage}
               title={canManage ? undefined : t('common.ownerPermission')}
               onClick={() => setImportOpen(true)}
@@ -344,6 +344,7 @@ export function ServicesArea() {
               {t('common.importCatalogue')}
             </Button>
             <Button
+              variant="action"
               disabled={!canManage}
               title={canManage ? undefined : t('common.ownerPermission')}
               onClick={() => setDrawer({ kind: 'service' })}
@@ -682,7 +683,9 @@ export function ServicesArea() {
             <Button variant="outline" onClick={() => setImportOpen(false)}>
               {t('common.cancel')}
             </Button>
-            <Button onClick={submitImport}>Validate & import</Button>
+            <Button variant="action" onClick={submitImport}>
+              Validate & import
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

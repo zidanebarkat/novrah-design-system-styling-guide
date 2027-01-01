@@ -124,7 +124,7 @@ export function OperationsArea() {
         actions={
           <>
             <Button
-              variant="outline"
+              variant="action"
               disabled={!canException}
               title={canException ? undefined : t('common.ownerPermission')}
               onClick={() => setDrawer({ kind: 'exception' })}
@@ -133,6 +133,7 @@ export function OperationsArea() {
               {t('common.addException')}
             </Button>
             <Button
+              variant="action"
               disabled={!canBook}
               title={canBook ? undefined : t('common.ownerPermission')}
               onClick={() => setDrawer({ kind: 'booking' })}
@@ -284,7 +285,7 @@ export function OperationsArea() {
                       </p>
                     </div>
                     <Button
-                      variant="ghost"
+                      variant="rose"
                       size="icon-sm"
                       aria-label={`End exception: ${t(`exception.${exception.type}`)}`}
                       disabled={!canException}
@@ -321,7 +322,7 @@ export function OperationsArea() {
             })}
           </ul>
           <Button
-            variant="outline"
+            variant="action"
             className="w-full"
             disabled={!canException}
             title={canException ? undefined : t('common.ownerPermission')}

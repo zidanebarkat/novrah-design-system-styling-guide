@@ -95,6 +95,7 @@ export function SystemArea() {
         area="system"
         actions={
           <Button
+            variant="action"
             disabled={!canConfigure}
             title={canConfigure ? undefined : t('common.ownerPermission')}
             onClick={() => setDialogOpen(true)}
@@ -150,7 +151,7 @@ export function SystemArea() {
                         }}
                       />
                       <Button
-                        variant="ghost"
+                        variant="rose"
                         size="icon-sm"
                         aria-label={`Delete rule: ${rule.name}`}
                         disabled={!canConfigure}
@@ -246,7 +247,7 @@ export function SystemArea() {
             description="Owner-only billing controls"
             action={
               <Button
-                variant="outline"
+                variant="action"
                 size="sm"
                 disabled={!canBilling}
                 title={canBilling ? undefined : t('common.ownerPermission')}

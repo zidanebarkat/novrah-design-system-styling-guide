@@ -565,7 +565,7 @@ export function ConfigurationArea() {
                 })}
               </ul>
               <Button
-                variant="outline"
+                variant="action"
                 className="w-fit"
                 render={<Link href="/people" />}
                 nativeButton={false}
@@ -659,10 +659,10 @@ export function ConfigurationArea() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={discard}>
+            <Button variant="rose" size="sm" onClick={discard}>
               {t('common.discard')}
             </Button>
-            <Button size="sm" onClick={save} disabled={readOnly}>
+            <Button variant="action" size="sm" onClick={save} disabled={readOnly}>
               {t('common.save')}
             </Button>
           </div>

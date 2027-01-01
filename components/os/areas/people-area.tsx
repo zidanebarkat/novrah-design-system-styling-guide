@@ -95,6 +95,7 @@ export function PeopleArea() {
         area="people"
         actions={
           <Button
+            variant="action"
             disabled={!canManage}
             title={canManage ? undefined : t('common.ownerPermission')}
             onClick={() => setInviteOpen(true)}
@@ -495,7 +496,7 @@ function InviteEmployeeDialog({
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               {t('common.cancel')}
             </Button>
-            <Button type="submit" disabled={!canManage}>
+            <Button type="submit" variant="action" disabled={!canManage}>
               Send invitation
             </Button>
           </DialogFooter>

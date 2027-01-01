@@ -353,6 +353,7 @@ export function Topbar() {
           <DropdownMenuTrigger
             render={
               <Button
+                variant="action"
                 className="ms-1 hidden h-9 gap-1.5 px-4 md:inline-flex"
                 aria-label="Add"
               />

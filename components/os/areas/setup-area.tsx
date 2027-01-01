@@ -392,7 +392,7 @@ export function SetupArea() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Button onClick={() => router.push('/overview')}>
+              <Button variant="action" onClick={() => router.push('/overview')}>
                 <RocketLaunch data-icon="inline-start" aria-hidden="true" />
                 Open the Control Center
               </Button>
@@ -706,7 +706,7 @@ export function SetupArea() {
                     at any time without losing data.
                   </p>
                 </div>
-                <Button size="lg" className="w-[250px]" onClick={activate}>
+                <Button variant="action" size="lg" className="w-[250px]" onClick={activate}>
                   <RocketLaunch data-icon="inline-start" aria-hidden="true" />
                   Activate workspace
                 </Button>
@@ -723,7 +723,7 @@ export function SetupArea() {
               {step + 1} / {STEPS.length}
             </span>
             {step < STEPS.length - 1 ? (
-              <Button onClick={next}>
+              <Button variant="action" onClick={next}>
                 Continue
                 <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </Button>

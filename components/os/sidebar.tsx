@@ -159,7 +159,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                   Temporary overrides never rewrite your weekly schedule.
                 </p>
                 <Button
-                  variant="outline"
+                  variant="action"
                   size="sm"
                   className="relative mt-3 h-8 w-full"
                   disabled={!canManageExceptions}

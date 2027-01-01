@@ -238,7 +238,7 @@ function ExceptionForm() {
           <Button type="button" variant="outline" onClick={() => setDrawer(null)}>
             {t('common.cancel')}
           </Button>
-          <Button type="submit" disabled={!canManage}>
+          <Button type="submit" variant="action" disabled={!canManage}>
             {t('common.addException')}
           </Button>
         </>
@@ -576,7 +576,7 @@ function BookingForm() {
           <Button type="button" variant="outline" onClick={() => setDrawer(null)}>
             {t('common.cancel')}
           </Button>
-          <Button type="submit" disabled={!canManage}>
+          <Button type="submit" variant="action" disabled={!canManage}>
             Confirm booking
           </Button>
         </>
@@ -839,7 +839,7 @@ function ServiceForm({ serviceId }: { serviceId?: string }) {
           <Button type="button" variant="outline" onClick={() => setDrawer(null)}>
             {t('common.cancel')}
           </Button>
-          <Button type="submit" disabled={!canManage}>
+          <Button type="submit" variant="action" disabled={!canManage}>
             {existing ? 'Save service' : 'Create service'}
           </Button>
         </>

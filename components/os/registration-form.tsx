@@ -150,7 +150,11 @@ export function RegistrationForm() {
                   demo workspace to keep configuring it.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button nativeButton={false} render={<Link href="/overview" />}>
+                  <Button
+                    variant="action"
+                    nativeButton={false}
+                    render={<Link href="/overview" />}
+                  >
                     Open the demo workspace
                     <ArrowRight data-icon="inline-end" aria-hidden="true" />
                   </Button>
