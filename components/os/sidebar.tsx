@@ -52,11 +52,11 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/overview"
           onClick={onNavigate}
-          className="premium-ring group flex min-w-0 flex-1 items-center gap-3 rounded-[16px] focus-visible:outline-none"
+          className="group flex min-w-0 flex-1 items-center gap-3 rounded-[16px] focus-visible:outline-none"
         >
           <span
             aria-hidden="true"
-            className="grid size-11 shrink-0 place-items-center rounded-[16px] bg-royal-violet font-display text-lg font-bold text-white-pure shadow-[0_12px_26px_-14px_var(--royal-violet)] transition-transform duration-300 group-hover:scale-105"
+            className="grid size-11 shrink-0 place-items-center rounded-[16px] bg-royal-violet font-display text-lg font-bold text-white-pure transition-transform duration-300 group-hover:scale-105"
           >
             N
           </span>
@@ -86,7 +86,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Collapse sidebar"
-            className="premium-ring grid size-9 shrink-0 place-items-center rounded-control text-on-surface-secondary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
+            className="grid size-9 shrink-0 place-items-center rounded-control text-on-surface-secondary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
           >
             <CaretDoubleLeft size={15} aria-hidden="true" className="rtl:rotate-180" />
           </button>
@@ -234,7 +234,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                   <Link
                     href="/register"
                     onClick={onNavigate}
-                    className="premium-ring flex items-center justify-center gap-2 rounded-control border border-outline-subtle bg-surface px-3 py-2.5 text-label-sm text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-action focus-visible:outline-none"
+                    className="flex items-center justify-center gap-2 rounded-control border border-outline-subtle bg-surface px-3 py-2.5 text-label-sm text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-action focus-visible:outline-none"
                   >
                     <Plus size={14} aria-hidden="true" />
                     Create another workspace
@@ -257,7 +257,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 title={canManageExceptions ? t('common.addException') : t('common.ownerPermission')}
                 disabled={!canManageExceptions}
                 onClick={() => setDrawer({ kind: 'exception' })}
-                className="premium-ring relative grid size-10 place-items-center rounded-[16px] border border-outline-subtle bg-surface-tertiary/60 text-novrah-blue transition-colors hover:border-outline-strong hover:bg-surface-tertiary focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
+                className="relative grid size-10 place-items-center rounded-[16px] border border-outline-subtle bg-surface-tertiary/60 text-novrah-blue transition-colors hover:border-outline-strong hover:bg-surface-tertiary focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
               >
                 <Lightning size={17} weight="duotone" aria-hidden="true" />
                 {exceptionCount > 0 ? (
@@ -272,7 +272,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-label="Create another workspace"
                 title="Create another workspace"
-                className="premium-ring grid size-10 place-items-center rounded-[16px] border border-outline-subtle bg-surface text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-action focus-visible:outline-none"
+                className="grid size-10 place-items-center rounded-[16px] border border-outline-subtle bg-surface text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-action focus-visible:outline-none"
               >
                 <Plus size={17} aria-hidden="true" />
               </Link>

@@ -110,8 +110,7 @@ export function DesktopSidebar({
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false)
         }}
         className={cn(
-          'absolute inset-y-0 start-0 z-40 flex flex-col overflow-hidden border-e border-outline-subtle bg-surface-secondary transition-shadow duration-300',
-          open && animate && 'shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]',
+          'absolute inset-y-0 start-0 z-40 flex flex-col overflow-hidden border-e border-outline-subtle bg-surface-secondary',
           className
         )}
         {...props}
@@ -186,7 +185,7 @@ export function MobileSidebar({
           type="button"
           onClick={() => changeOpen(false)}
           aria-label="Close navigation"
-          className="premium-ring absolute end-3.5 top-5 z-20 grid size-9 place-items-center rounded-control text-on-surface-secondary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
+          className="absolute end-3.5 top-5 z-20 grid size-9 place-items-center rounded-control text-on-surface-secondary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
         >
           <X size={16} aria-hidden="true" />
         </button>
@@ -256,7 +255,7 @@ export function SidebarLink({
       className={cn(
         'group/nav relative flex h-11 items-center gap-3 overflow-hidden rounded-[16px] px-3 py-1 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         active
-          ? 'bg-action text-white-pure shadow-[0_8px_20px_-8px_var(--action)]'
+          ? 'bg-action text-white-pure'
           : 'text-on-surface-secondary hover:bg-action/30 hover:text-on-action',
         className
       )}
