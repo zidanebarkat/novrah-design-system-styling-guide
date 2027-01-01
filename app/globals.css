@@ -40,8 +40,10 @@
   --color-novrah-blue: var(--novrah-blue);
   --color-novrah-blue-soft: var(--novrah-blue-soft);
   --color-gold: var(--gold);
-  --color-white-pure: #ffffff;
-  --color-black-absolute: #050608;
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-on-rose: var(--on-rose);
+  --color-white-pure: #ffffff;  --color-black-absolute: #050608;
   --color-black-deep: #0b0d10;
   --color-black-elevated: #15181d;
   --color-white-pearl: #f5f6f8;
@@ -191,6 +193,10 @@
   --novrah-blue-soft: #f1ebff;
   --gold: #6d36e8;
 
+  --rose: #c2410c;
+  --rose-soft: #fdbfad;
+  --on-rose: #ffffff;
+
   --success: #157336;
   --success-soft: #e7f6ec;
   --on-success-soft: #0f5125;
@@ -275,6 +281,10 @@
   --novrah-blue: #a58bff;
   --novrah-blue-soft: #170e33;
   --gold: #b39bff;
+
+  --rose: #fb7185;
+  --rose-soft: #fecdda;
+  --on-rose: #ffffff;
 
   --success: #4ade80;
   --success-soft: #0c2a1a;
