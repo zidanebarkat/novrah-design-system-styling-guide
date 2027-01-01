@@ -40,6 +40,13 @@ import { PageHeader } from '../page-header'
 import { Panel } from '../panel'
 import { Segmented } from '../segmented'
 import { StatusPill } from '../status-pill'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
 import { cn } from '@/lib/utils'
 
 type StatusFilter = 'all' | 'active' | 'archived'
@@ -355,6 +362,69 @@ export function ServicesArea() {
           </>
         }
       />
+
+      {/* Service discovery carousel */}
+      <section aria-label='Service discovery' className='mb-8'>
+        <Carousel>
+          <CarouselContent className='flex gap-4 h-[260px] sm:h-[320px] px-4 sm:px-6 lg:px-8'>
+            {filtered.slice(0, 6).map((service) => (
+              <CarouselItem key={service.id} className='w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px] shrink-0'>
+                <div className='relative h-full rounded-2xl border border-outline overflow-hidden bg-surface transition-all duration-300 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.25)] hover:border-outline-strong'>
+                  {/* Cover photo */}
+                  <div className='h-[160px] sm:h-[200px] overflow-hidden relative'>
+                    <img
+                      src={service.imageUrl}
+                      alt={service.name}
+                      className='w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105'
+                    />
+                    {/* Category badge */}
+                    <div className='absolute top-3 left-3 z-10'>
+                      <CategoryBadge category={service.category} />
+                    </div>
+                    {/* Active/archived overlay */}
+                    {!service.active && (
+                      <div className='absolute top-3 right-3 z-10'>
+                        <StatusPill tone='neutral' label='Archived' className='text-[10px] px-2 py-0.5' />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className='p-5 flex flex-col h-[calc(100%-160px)] sm:h-[calc(100%-200px)] justify-between'>
+                    <div className='flex-1'>
+                      <p className='font-display font-bold text-title-lg text-on-surface leading-tight line-clamp-2'>
+                        {service.name}
+                      </p>
+                      <p className='mt-2 text-body-sm text-on-surface-secondary line-clamp-3'>
+                        {service.description ?? `Professional ${service.category.toLowerCase()} service.`}
+                      </p>
+                    </div>
+                    <div className='flex items-center justify-between gap-3 pt-4 border-t border-outline-subtle'>
+                      <div className='flex items-center gap-1 text-xs text-on-surface-tertiary'>
+                        <span className='size-3.5 opacity-50' />
+                        {formatMinutes(service.durationMin)}
+                      </div>
+                      <span className='font-mono font-bold text-label-lg text-on-action tabular-nums'>
+                        {formatDZD(service.price)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <Button
+                    variant='action'
+                    size='sm'
+                    className='w-full mt-4 text-label-sm'
+                    onClick={() => setDrawer({ kind: 'service', serviceId: service.id })}
+                  >
+                    {t('common.customize')}
+                  </Button>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </section>
 
       {/* Summary strip */}
       <section

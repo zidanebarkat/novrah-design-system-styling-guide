@@ -52,11 +52,11 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/overview"
           onClick={onNavigate}
-          className="premium-ring group flex min-w-0 flex-1 items-center gap-3 rounded-[14px] focus-visible:outline-none"
+          className="premium-ring group flex min-w-0 flex-1 items-center gap-3 rounded-[16px] focus-visible:outline-none"
         >
           <span
             aria-hidden="true"
-            className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-royal-violet font-display text-lg font-bold text-white-pure shadow-[0_12px_26px_-14px_var(--royal-violet)] transition-transform duration-300 group-hover:scale-105"
+            className="grid size-11 shrink-0 place-items-center rounded-[16px] bg-royal-violet font-display text-lg font-bold text-white-pure shadow-[0_12px_26px_-14px_var(--royal-violet)] transition-transform duration-300 group-hover:scale-105"
           >
             N
           </span>
@@ -86,7 +86,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Collapse sidebar"
-            className="premium-ring grid size-8 shrink-0 place-items-center rounded-control text-on-surface-tertiary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
+            className="premium-ring grid size-9 shrink-0 place-items-center rounded-control text-on-surface-secondary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
           >
             <CaretDoubleLeft size={15} aria-hidden="true" className="rtl:rotate-180" />
           </button>
@@ -95,12 +95,12 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-3 pb-3">
         {expanded ? (
-          <p className="eyebrow px-3 pb-2 text-[10.5px] text-on-surface-tertiary">Platform</p>
+          <p className="eyebrow px-3 pb-2 text-[10.5px] text-on-surface-tertiary uppercase">Platform</p>
         ) : (
           <div aria-hidden="true" className="pb-2" />
         )}
 
-        <nav aria-label="Platform areas" className="flex shrink-0 flex-col gap-1">
+        <nav aria-label="Platform areas" className="flex shrink-0 flex-col gap-0.5">
           {AREAS.map((area) => {
             const active = pathname === area.path || pathname.startsWith(`${area.path}/`)
             const Icon = area.icon
@@ -121,9 +121,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       aria-hidden="true"
                       className={cn(
                         'shrink-0 transition-colors',
-                        active
-                          ? 'text-white-pure'
-                          : 'text-on-surface-tertiary group-hover/nav:text-on-action'
+                        active ? 'text-white-pure' : 'text-on-surface-tertiary group-hover/nav:text-on-action'
                       )}
                     />
                   ),
@@ -137,7 +135,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
         <AnimatePresence mode="wait" initial={false}>
           {expanded ? (
-            <motion.div key="expanded" {...PANEL_MOTION} className="mt-5 flex shrink-0 flex-col gap-3">
+            <motion.div key="expanded" {...PANEL_MOTION} className="mt-6 flex shrink-0 flex-col gap-4">
               <section
                 aria-label={t('common.exceptionEngine')}
                 className="surface-panel edge-light relative overflow-hidden rounded-surface p-4"
@@ -236,7 +234,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                   <Link
                     href="/register"
                     onClick={onNavigate}
-                    className="premium-ring flex items-center justify-center gap-2 rounded-control border border-outline-subtle bg-surface px-3 py-2.5 text-label-sm text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-action hover:text-on-action focus-visible:outline-none"
+                    className="premium-ring flex items-center justify-center gap-2 rounded-control border border-outline-subtle bg-surface px-3 py-2.5 text-label-sm text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-action focus-visible:outline-none"
                   >
                     <Plus size={14} aria-hidden="true" />
                     Create another workspace
@@ -259,7 +257,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 title={canManageExceptions ? t('common.addException') : t('common.ownerPermission')}
                 disabled={!canManageExceptions}
                 onClick={() => setDrawer({ kind: 'exception' })}
-                className="premium-ring relative grid size-10 place-items-center rounded-[14px] border border-outline-subtle bg-surface-tertiary/60 text-novrah-blue transition-colors hover:border-outline-strong hover:bg-surface-tertiary focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
+                className="premium-ring relative grid size-10 place-items-center rounded-[16px] border border-outline-subtle bg-surface-tertiary/60 text-novrah-blue transition-colors hover:border-outline-strong hover:bg-surface-tertiary focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
               >
                 <Lightning size={17} weight="duotone" aria-hidden="true" />
                 {exceptionCount > 0 ? (
@@ -274,7 +272,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-label="Create another workspace"
                 title="Create another workspace"
-                className="premium-ring grid size-10 place-items-center rounded-[14px] border border-outline-subtle bg-surface text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-action hover:text-on-action focus-visible:outline-none"
+                className="premium-ring grid size-10 place-items-center rounded-[16px] border border-outline-subtle bg-surface text-on-surface-secondary transition-colors hover:border-outline-strong hover:bg-surface-tertiary hover:text-on-action focus-visible:outline-none"
               >
                 <Plus size={17} aria-hidden="true" />
               </Link>
@@ -285,6 +283,3 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     </div>
   )
 }
-
-
-

@@ -17,8 +17,8 @@ import { X } from '@phosphor-icons/react'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 
-const DEFAULT_COLLAPSED_WIDTH = 72
-const DEFAULT_EXPANDED_WIDTH = 272
+const DEFAULT_COLLAPSED_WIDTH = 76
+const DEFAULT_EXPANDED_WIDTH = 280
 
 type SidebarContextValue = {
   open: boolean
@@ -186,7 +186,7 @@ export function MobileSidebar({
           type="button"
           onClick={() => changeOpen(false)}
           aria-label="Close navigation"
-          className="premium-ring absolute end-3.5 top-5 z-20 grid size-8 place-items-center rounded-control text-on-surface-secondary transition-colors hover:bg-surface-tertiary hover:text-on-surface focus-visible:outline-none"
+          className="premium-ring absolute end-3.5 top-5 z-20 grid size-9 place-items-center rounded-control text-on-surface-secondary transition-colors hover:bg-action hover:text-on-action focus-visible:outline-none"
         >
           <X size={16} aria-hidden="true" />
         </button>
@@ -254,10 +254,10 @@ export function SidebarLink({
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'group/nav relative flex h-11 items-center gap-3 overflow-hidden rounded-[14px] px-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'group/nav relative flex h-11 items-center gap-3 overflow-hidden rounded-[16px] px-3 py-1 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         active
-          ? 'text-white-pure'
-          : 'text-on-surface-secondary hover:bg-action hover:text-on-action',
+          ? 'bg-action text-white-pure shadow-[0_8px_20px_-8px_var(--action)]'
+          : 'text-on-surface-secondary hover:bg-action/30 hover:text-on-action',
         className
       )}
     >
@@ -265,11 +265,13 @@ export function SidebarLink({
         <motion.span
           aria-hidden="true"
           layoutId={activeLayoutId}
-          className="btn-active absolute inset-0 rounded-[14px]"
+          className="btn-active absolute inset-0 rounded-[14px] opacity-90"
           transition={{ type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }}
         />
       ) : null}
-      <span className="relative z-10 flex size-6 shrink-0 items-center justify-center">{icon}</span>
+      <span className="relative z-10 flex size-7 shrink-0 items-center justify-center">
+        {icon}
+      </span>
       <AnimatePresence initial={false}>
         {showLabel ? (
           <motion.span
