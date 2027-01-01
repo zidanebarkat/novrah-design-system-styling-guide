@@ -1,8 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Roboto } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
+import { cn } from "@/lib/utils";
+
+const roboto = Roboto({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
   subsets: ['latin'],
@@ -50,7 +53,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`bg-background ${geistSans.variable} ${geistMono.variable} ${plexArabic.variable}`}
+      className={cn("dark", "bg-background", geistSans.variable, geistMono.variable, plexArabic.variable, "font-sans", roboto.variable)}
       suppressHydrationWarning
     >
       <body className="bg-background font-sans text-foreground antialiased">
